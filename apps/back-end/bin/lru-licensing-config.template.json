@@ -1,0 +1,78 @@
+{
+  "prefixes": {
+    "https://example.com/borough": "borough",
+    "https://example.com/lt": "lt",
+    "https://example.com/ui": "ui"
+  },
+  "languages": ["en"],
+  "ui": {
+    "directory_panel_field": "borough",
+    "map": {
+      "mapBounds": [[-0.6, 51.25], [0.35, 51.72]]
+    }
+  },
+  "itemProps": {
+    "id":                     { "type": "value", "from": "source_id", "strict": true },
+    "name":                   { "type": "value", "from": "property_address" },
+    "address":                { "type": "value", "search": true, "from": "property_address" },
+    "postcode":               { "type": "value", "search": true, "from": "postcode" },
+    "borough":                { "type": "vocab", "uri": "borough:", "filter": true, "from": "borough" },
+    "licence_type":           { "type": "vocab", "uri": "lt:", "titleUri": "ui:licence_type", "filter": true, "from": "licence_type_clean" },
+    "managing_agent_name":    { "type": "value", "nullable": true, "from": "managing_agent_name_clean" },
+    "managing_agent_address": { "type": "value", "nullable": true, "from": "managing_agent_address" },
+    "licence_holder_name":    { "type": "value", "nullable": true, "from": "licence_holder_name_clean" },
+    "licence_start_date":     { "type": "value", "nullable": true, "from": "licence_start_date" },
+    "licence_end_date":       { "type": "value", "nullable": true, "from": "licence_end_date" },
+    "lat":                    { "type": "value", "as": "number", "nullable": true, "from": "latitude" },
+    "lng":                    { "type": "value", "as": "number", "nullable": true, "from": "longitude" }
+  },
+  "vocabs": {
+    "borough": { "en": { "title": "Boroughs", "terms": {} } },
+    "lt":      { "en": { "title": "Licence Type", "terms": {} } },
+    "ui": {
+      "en": {
+        "title": "User Interface labels",
+        "terms": {
+          "borough": "Borough",
+          "licence_type": "Licence Type",
+          "licence_holder_name": "Licence Holder Name",
+          "licence_start_date": "Licence Start Date",
+          "licence_end_date": "Licence End Date",
+          "managing_agent_name": "Managing Agent Name",
+          "managing_agent_address": "Managing Agent Address",
+          "directory": "Directory",
+          "matching_results_zero": "No matching results",
+          "matching_results_one": "{{count}} matching result",
+          "matching_results_other": "{{count}} matching results",
+          "directory_entries_zero": "No directory entries",
+          "directory_entries_one": "{{count}} directory entry",
+          "directory_entries_other": "{{count}} directory entries",
+          "search": "Search",
+          "clear_search": "Clear Search",
+          "any": "Any",
+          "map": "Map",
+          "about": "About",
+          "apply_filters": "Apply Filters",
+          "no_location_available": "No location data available"
+        }
+      }
+    }
+  },
+  "popup": {
+    "titleProp": "address",
+    "leftPaneWidth": "70%",
+    "leftPane": [
+      { "itemProp": "borough", "valueStyle": "text", "showLabel": true }
+    ],
+    "topRightPane": [
+      { "itemProp": "licence_type",        "valueStyle": "text", "showLabel": true },
+      { "itemProp": "licence_holder_name", "valueStyle": "text", "showLabel": true },
+      { "itemProp": "licence_start_date",  "valueStyle": "text", "showLabel": true },
+      { "itemProp": "licence_end_date",    "valueStyle": "text", "showLabel": true }
+    ],
+    "bottomRightPane": [
+      { "itemProp": "managing_agent_name",    "valueStyle": "text", "showLabel": true },
+      { "itemProp": "managing_agent_address", "valueStyle": "text", "showLabel": true }
+    ]
+  }
+}

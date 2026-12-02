@@ -15,8 +15,18 @@ The original .README had some perhaps outdated local setup data - you might need
 
 Navigate to `localhost:5173/?datasetId=cwm-latest` in the browser to see the map. Replace `cwm-latest` with `powys-eng` or any other dataset name from the `cwm-test-data` repo to see it on the map.
 
-The LRU licensing data is in `/apps/back-end/test/data/datasets/lru-licensing`
-Items are not stored in this repo, ask around for them if you're part of LRU.
+The LRU licensing dataset is built into `/apps/back-end/test/data/datasets/lru-licensing`.
+None of its files are stored in this repo (they're git-ignored), so build it yourself from a CSV file before the map will show anything. Give the script the path to your CSV:
+
+```
+apps/back-end/bin/import-lru-licensing.sh path/to/your-data.csv
+```
+
+The path can be relative to where you run the command, or absolute (e.g. `/Users/you/Downloads/licences.csv`). The CSV must have the columns named by the `from` fields in the config template described below.
+
+Then restart the back-end and open `localhost:5173/?datasetId=lru-licensing`.
+
+Fields, filters and the popup are set in `apps/back-end/bin/lru-licensing-config.template.json`. The dataset's `config.json` is generated from it on import, so don't edit that directly. Rows without coordinates are dropped; add `--keep-unlocated` after the CSV path to keep them.
 
 ## RUNNING STORYBOOK
 
